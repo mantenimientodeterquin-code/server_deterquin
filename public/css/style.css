@@ -1,0 +1,266 @@
+/* ---------------- Header ---------------- */
+.header {
+  background-color: #333;
+  color: #fff;
+  height: 60px;
+  line-height: 60px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.header-title {
+  margin: 0;
+  font-size: 20px;
+}
+
+.menu-toggle {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* ---------------- Sidebar ---------------- */
+.sidebar {
+  width: 200px;
+  background-color: #222;
+  color: #fff;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding-top: 60px;
+  overflow-y: auto;
+  transition: width 0.3s, transform 0.3s;
+  z-index: 40;
+}
+
+.sidebar.collapsed {
+  width: 60px;
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+.sidebar a:hover {
+  background-color: #333;
+}
+
+.sidebar i {
+  margin-right: 12px;
+  min-width: 20px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.sidebar.collapsed a span.text {
+  display: none;
+}
+
+/* ---------------- Main content ---------------- */
+.main-content {
+  margin-left: 200px;
+  padding: 80px 20px 20px 20px;
+  transition: margin-left 0.3s;
+}
+
+.sidebar.collapsed ~ .main-content {
+  margin-left: 60px;
+}
+
+/* ---------------- Overlay ---------------- */
+#overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 35;
+}
+
+.sidebar.active + #overlay {
+  display: block;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.active {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding-top: 60px;
+  }
+}
+
+/* ---------------- Dashboard Cards ---------------- */
+.dashboard {
+  padding: 20px;
+}
+
+.dashboard-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* ---------------- Card general ---------------- */
+.card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 20px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* Header de cada card */
+.card-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  gap: 10px;
+}
+
+.card-header i {
+  font-size: 22px;
+  color: #007bff;
+}
+
+/* ---------------- NUEVAS / AJUSTADAS reglas para Visualizaciones ---------------- */
+/* Estas reglas son las que destacan el contenedor grande y separan las subcards.
+   Las dejo aquí agrupadas para que sea fácil localizarlas. */
+
+.visualizaciones-card {
+  background-color: #f8fafc; /* tono muy claro, casi blanco */
+  border-radius: 16px;
+  box-shadow: inset 0 1px 5px rgba(0,0,0,0.05), 0 4px 12px rgba(0,0,0,0.1);
+  padding: 28px;
+  border: 1px solid #e2e6ea;
+  margin-top: 10px;
+}
+
+/* línea decorativa opcional en el encabezado (barra azul a la izquierda) */
+.visualizaciones-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  position: relative;
+  padding-left: 10px;
+}
+.visualizaciones-header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 6px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #0d6efd, #0a58ca);
+}
+
+/* texto del encabezado */
+.visualizaciones-header i {
+  font-size: 22px;
+  color: #ffffff; /* opcional: icono en blanco para contraste */
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.2));
+}
+.visualizaciones-header h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #16202a; /* más oscuro para mejor contraste */
+}
+
+/* Contenedor interior: separación notable entre subcards */
+.visualizaciones-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;          /* separación grande y notoria */
+  padding: 8px 4px;   /* pequeño padding para respiración */
+}
+
+/* Ajustes extra para que las subcards "floten" sobre el fondo */
+.visualizaciones-inner > .card {
+  background-color: #ffffff;
+  border: 1px solid #d0d6dd;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.14);
+  padding: 22px;
+  border-radius: 12px;
+}
+
+/* ---------------- Grid de lavadoras ---------------- */
+.lavadora-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.lavadora-card {
+  background-color: #f8f9fa;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 16px;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+.lavadora-card:hover {
+  background-color: #e9ecef;
+}
+
+/* Estado de lavadoras */
+.status {
+  display: block;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.status.standby {
+  color: #6c757d;
+}
+
+/* Texto sin alarmas */
+.no-alarms {
+  color: #555;
+  margin-top: 10px;
+}
+
+/* ---------------- Responsive tweaks for visualizaciones ---------------- */
+@media (max-width: 900px) {
+  /* para pantallas medianas/pequeñas reducimos padding y gap para que entre bien */
+  .visualizaciones-card { padding: 20px; }
+  .visualizaciones-inner { gap: 22px; }
+  .visualizaciones-header::before { left: 8px; top: 8px; bottom: 8px; }
+}
